@@ -67,9 +67,9 @@ function showForecast(data) {
 
   const days = {};
 
-  // Agrupa temperaturas por dia
   data.list.forEach(item => {
-    const dateKey = new Date(item.dt * 1000).toLocaleDateString("pt-BR");
+    const dateObj = new Date(item.dt * 1000);
+    const dateKey = dateObj.toISOString().split("T")[0];
 
     if (!days[dateKey]) {
       days[dateKey] = [];
@@ -78,12 +78,13 @@ function showForecast(data) {
     days[dateKey].push(item.main.temp);
   });
 
-  // Próximos 4 dias (ignora hoje)
   Object.entries(days).slice(1, 5).forEach(([date, temps]) => {
     const min = Math.round(Math.min(...temps));
     const max = Math.round(Math.max(...temps));
 
-    const dayName = new Date(date).toLocaleDateString("pt-BR", {
+    const dateObj = new Date(date);
+
+    const dayName = dateObj.toLocaleDateString("pt-BR", {
       weekday: "short"
     });
 
