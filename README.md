@@ -9,9 +9,9 @@ O projeto também conta com **animações Lottie**, **detecção automática de 
 https://agdche.github.io/Clima-em-Tempo-Real/
 
 ---
-## 📸 Preview
+## 📸 Demonstração
 
-<img src="./assets/imagen do Clima em tempo Real.png">
+![Clima em Tempo Real](assets/clima-preview.png)
 
 > Interface simples, moderna e responsiva, com fundos que mudam conforme o clima e o período do dia.
 
